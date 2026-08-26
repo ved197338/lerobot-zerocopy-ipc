@@ -27,6 +27,10 @@ lerobot_venv/
 venv/
 env/
 
+# Video Test Artifacts
+*.mp4
+*.png
+
 # IDE / Editor files
 .vscode/
 .idea/

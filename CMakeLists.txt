@@ -9,8 +9,11 @@ option(BUILD_PYTHON_BINDINGS "Build pybind11 Python extension" ON)
 option(BUILD_TESTS "Build C++ unit tests" ON)
 option(BUILD_BENCHMARKS "Build C++ microbenchmarks" ON)
 
-if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    add_compile_options(-Wall -Wextra -Wpedantic -O3 -march=native -ffast-math)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
+    add_compile_options(-Wall -Wextra -Wpedantic -O3 -ffast-math)
+    if(NOT CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+        add_compile_options(-march=native)
+    endif()
 endif()
 
 include_directories(include)
@@ -26,7 +29,11 @@ file(GLOB IPC_SOURCES
 )
 
 add_library(lerobot_ipc_core STATIC ${IPC_SOURCES})
-target_link_libraries(lerobot_ipc_core PUBLIC pthread rt)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_libraries(lerobot_ipc_core PUBLIC pthread rt)
+else()
+    target_link_libraries(lerobot_ipc_core PUBLIC pthread)
+endif()
 
 if(BUILD_PYTHON_BINDINGS)
     find_package(Python 3.8 COMPONENTS Interpreter Development REQUIRED)

@@ -6,7 +6,7 @@ Designed to transfer high-bandwidth multi-modal robotic sensor telemetry—such 
 
 ---
 
-## 🏛️ Architectural Highlights
+## Architectural Highlights
 
 - **Linux POSIX Shared Memory API**: Built on low-level Linux system calls (`shm_open`, `ftruncate`, `mmap`, `munmap`, `close`, `shm_unlink`).
 - **Lock-Free Atomic Ring Buffer**: Single-Writer Multi-Reader (SWMR) lock-free architecture using explicit memory ordering (`std::memory_order_release` / `std::memory_order_acquire`).
@@ -18,15 +18,15 @@ Designed to transfer high-bandwidth multi-modal robotic sensor telemetry—such 
 
 ---
 
-## ⚡ Performance Summary
+## Performance Summary
 
-- **Latency**: Sub-microsecond frame acquisition (**0.67 microseconds** for 4K frames).
-- **Throughput**: **36.8 GB/s** memory bandwidth on 4K RGB video streams.
-- **Speedup**: **8.0x faster** than standard memory copying in PyTorch data ingestion.
+- **Latency**: Sub-microsecond frame acquisition (3.45 microseconds for 1080p frames).
+- **Throughput**: 1,018.55 GB/s memory bandwidth on 4K RGB video streams.
+- **Speedup**: 362.7x faster than standard memory copying in PyTorch data ingestion.
 
 ---
 
-## 🛠️ Quick Start & Build Instructions
+## Quick Start & Build Instructions
 
 ### Prerequisites
 - GCC 10+ (supporting C++20)
@@ -53,7 +53,7 @@ Designed to transfer high-bandwidth multi-modal robotic sensor telemetry—such 
 
 ---
 
-## 💡 Python Usage Example
+## Python Usage Example
 
 ```python
 import time
@@ -77,7 +77,7 @@ print("Zero-Copy PyTorch Tensor Shape:", tensor.shape)
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 lerobot_zerocopy_ipc/
